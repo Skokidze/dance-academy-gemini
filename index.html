@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Академия Танца | Спортивно-танцевальный клуб</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #a132f9;
+            --accent-hover: #ab3cff;
+            --bg-light: #F0EBFA;
+            --text-dark: #1a1a1a;
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+        .text-accent { color: var(--accent); }
+        .bg-accent { background-color: var(--accent); }
+        .border-accent { border-color: var(--accent); }
+        
+        .bento-item {
+            background: white;
+            border: 1px solid rgba(161, 50, 249, 0.1);
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .bento-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            shadow: 0 20px 40px -15px rgba(161, 50, 249, 0.1);
+        }
+        .coach-card {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+            background: #fff;
+            border: 1px solid rgba(161, 50, 249, 0.1);
+        }
+        .coach-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(161, 50, 249, 0.9), transparent);
+            padding: 1.5rem;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .coach-card:hover .coach-overlay {
+            opacity: 1;
+        }
+        .hero-image {
+            filter: grayscale(0.2) contrast(1.1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-purple-100">
+        <div class="max-w-[1400px] mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <img src="https://xn----7sbabavhyoxo2dwc5g.regsolutions.site/img/k-QSqSHQRMckH-FZkZEmYjzbBSTRiPdr-zo41rTouXg/q:87/el:1/g:ce/w:0/h:70/resize:fit/aHR0cHM6Ly9zMy5yZWcuc29sdXRpb25zLzcxY2VkMzczLTRhODQtNDM0Mi1iOWNlLTFjMDlhZTY4YTAwYi9pbWFnZXMvZWZjNDI2NDMtNjE1Ni00MzI1LTkzZGItMTBlNjdkYjRjZTkwLWZpbGUtMDAyLXBob3Rvcm9vbS5wbmc.webp" alt="Logo" class="h-12">
+                <div class="text-xl font-bold tracking-tighter uppercase hidden sm:block">Академия Танца</div>
+            </div>
+            <div class="hidden md:flex space-x-10 text-xs font-bold uppercase tracking-[0.2em]">
+                <a href="#about" class="hover:text-accent transition-colors">О нас</a>
+                <a href="#coaches" class="hover:text-accent transition-colors">Тренеры</a>
+                <a href="#programs" class="hover:text-accent transition-colors">Направления</a>
+                <a href="#contacts" class="hover:text-accent transition-colors">Контакты</a>
+            </div>
+            <a href="tel:+79258003333" class="bg-accent text-white px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-accent-hover transition-all shadow-lg shadow-purple-200">Записаться</a>
+        </div>
+    </nav>
+
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section class="min-h-[90dvh] flex items-center px-6 py-20 max-w-[1400px] mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-10">
+                    <div class="inline-flex items-center space-x-3 border-l-4 border-accent pl-4 py-1">
+                        <span class="text-xs uppercase tracking-[0.3em] font-black text-accent">Est. 2012</span>
+                        <span class="h-[1px] w-8 bg-purple-200"></span>
+                        <span class="text-xs uppercase tracking-[0.1em] text-gray-400">Спортивно-танцевальный клуб</span>
+                    </div>
+                    <h1 class="text-7xl md:text-9xl font-bold tracking-tighter leading-[0.85] uppercase">
+                        Пишем <br> <span class="text-accent">свою</span> <br> историю
+                    </h1>
+                    <p class="text-xl text-gray-600 max-w-[40ch] leading-relaxed">
+                        «Академия танца» — это больше, чем студия. Это путь от первого шага до триумфов на Всероссийских и Международных турнирах.
+                    </p>
+                    <div class="flex flex-wrap gap-6 pt-4">
+                        <button class="bg-black text-white px-10 py-5 text-sm font-bold uppercase tracking-widest hover:bg-accent transition-all">Узнать больше</button>
+                        <div class="flex -space-x-4 items-center">
+                            <img src="https://xn----7sbabavhyoxo2dwc5g.regsolutions.site/img/GhTteN4rEUKsnfXywsY2hMGfgN6HwZSJ8k5sXKwUAuY/q:87/el:1/g:ce/w:40/h:40/resize:fill/aHR0cHM6Ly9zMy5yZWcuc29sdXRpb25zLzcxY2VkMzczLTRhODQtNDM0Mi1iOWNlLTFjMDlhZTY4YTAwYi9pbWFnZXMvODBiNDY5NzEtOWI4Ny00ZGRlLWFhODAtNTU5YTIwNGE3NGQ0LWZpbGUtMDAzLnBuZw.webp" class="w-12 h-12 rounded-full border-2 border-white bg-white">
+                            <div class="pl-8 text-xs font-bold uppercase tracking-widest">12 лет успеха</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 relative">
+                    <div class="aspect-[3/4] overflow-hidden rounded-[2rem] shadow-2xl shadow-purple-200">
+                        <img src="https://xn----7sbabavhyoxo2dwc5g.regsolutions.site/img/EvTK5mOIpjuI9L4IhNuwt5z2GZCrj5RZ_TgYOK3ESkg/q:87/el:1/g:ce/w:1000/h:0/resize:fit/aHR0cHM6Ly9zMy5yZWcuc29sdXRpb25zLzcxY2VkMzczLTRhODQtNDM0Mi1iOWNlLTFjMDlhZTY4YTAwYi9pbWFnZXMvMzA1NWNhNDEtNDVjOS00YzJjLThiZGUtOTI1N2QzMTA4NGU2LdGE0L7RgtC-LTM1LmpwZw.webp" alt="Hero" class="w-full h-full object-cover hero-image">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-white p-8 rounded-2xl shadow-xl border border-purple-50 max-w-[200px]">
+                        <div class="text-4xl font-black text-accent">100+</div>
+                        <p class="text-[10px] uppercase font-bold tracking-widest text-gray-400 mt-1">Кубков и наград в нашей копилке</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Text -->
+        <section id="about" class="py-32 px-6 bg-white">
+            <div class="max-w-[1400px] mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-24">
+                    <h2 class="text-4xl md:text-5xl font-bold uppercase tracking-tighter leading-tight">
+                        За плечами наших педагогов многолетний опыт работы как с начинающими, так и со спортсменами высокого уровня.
+                    </h2>
+                    <div class="space-y-8">
+                        <p class="text-xl text-gray-500 leading-relaxed">
+                            Главной целью нашего клуба является индивидуальный подход к каждому танцору и раскрытие его потенциала. Нас часто задавали вопрос: что двигает нас вперед? Эмоции наших учеников. Искренняя детская радость за новые успехи.
+                        </p>
+                        <div class="grid grid-cols-2 gap-8 pt-6">
+                            <div>
+                                <div class="text-5xl font-black text-accent mb-2">12</div>
+                                <div class="text-xs font-bold uppercase tracking-widest text-gray-400">Лет в спорте</div>
+                            </div>
+                            <div>
+                                <div class="text-5xl font-black text-accent mb-2">∞</div>
+                                <div class="text-xs font-bold uppercase tracking-widest text-gray-400">Любви к танцу</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coaches Grid -->
+        <section id="coaches" class="py-32 px-6 max-w-[1400px] mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
+                <div>
+                    <span class="text-accent font-black tracking-[0.4em] uppercase text-[10px]">Team</span>
+                    <h3 class="text-6xl font-bold uppercase tracking-tighter mt-4">Наши наставники</h3>
+                </div>
+                <p class="text-gray-500 max-w-[35ch] text-lg">Профессионалы, которые ежедневно в зале создают магию танца.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Akinina -->
+                <div class="coach-card group rounded-3xl">
+                    <img src="https://xn----7sbabavhyoxo2dwc5g.regsolutions.site/img/6MPLWgM1rnT8rUPY8UBNjw0oxEams4EUBBKvVxxFMAc/q:87/el:1/g:ce/w:432/h:530/resize:fill/aHR0cHM6Ly9zMy5yZWcuc29sdXRpb25zLzcxY2VkMzczLTRhODQtNDM0Mi1iOWNlLTFjMDlhZTY4YTAwYi9pbWFnZXMvN2VhOWRjY2QtOTAwMy00NjgxLTliZDktMmZiMmYzNzlmMzY5LWltZ185NjMwIXYxLmpwZw.webp" alt="Акинина" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    <div class="coach-overlay">
+                        <h4 class="text-2xl font-black uppercase">Акинина</h4>
+                        <p class="text-[10px] text-purple-100 uppercase tracking-[0.2em] mt-2">Зажигает искру в каждом</p>
+                    </div>
+                </div>
+                <!-- Baranov -->
+                <div class="coach-card group rounded-3xl">
+                    <img src="https://xn----7sbabavhyoxo2dwc5g.regsolutions.site/img/UEz3k7Bw3FskolTy4NDOwuExRmXIEru5S6JrkD1BKAU/q:87/el:1/g:ce/w:432/h:530/resize:fill/aHR0cHM6Ly9zMy5yZWcuc29sdXRpb25zLzcxY2VkMzczLTRhODQtNDM0Mi1iOWNlLTFjMDlhZTY4YTAwYi9pbWFnZXMvY2FiZWZkZWYtZDc3MS00OGI4LTllYTUtMDdkOWNmMDRiNjcwLWltZ185NzE0IXYyLmpwZw.webp" alt="Баранов" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    <div class="coach-overlay">
+                        <h4 class="text-2xl font-black uppercase">Баранов</h4>
+                        <p class="text-[10px] text-purple-100 uppercase tracking-[0.2em] mt-2">Железная дисциплина</p>
+                    </div>
+                </div>
+                <!-- Skok -->
+                <div class="coach-card group rounded-3xl">
+                    <img src="https://xn----7sbabavhyoxo2dwc5g.regsolutions.site/img/FZE8ov6_PtEsBkiYrd4zU30fOaBywk9v-16U_9837ek/q:87/el:1/g:ce/w:444/h:444/resize:fill/aHR0cHM6Ly9zMy5yZWcuc29sdXRpb25zLzcxY2VkMzczLTRhODQtNDM0Mi1iOWNlLTFjMDlhZTY4YTAwYi9pbWFnZXMvMTlhM2Y1NzQtMGY2Yy00NzYzLTg4N2YtOWQ4NDIwNTk5YTcyLdGE0L7QvdCx0LDRgNCw0L3QvtCyLmpwZw.webp" alt="Скок" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    <div class="coach-overlay">
+                        <h4 class="text-2xl font-black uppercase">Скок</h4>
+                        <p class="text-[10px] text-purple-100 uppercase tracking-[0.2em] mt-2">Техника и Харизма</p>
+                    </div>
+                </div>
+                <!-- Sumin -->
+                <div class="coach-card group rounded-3xl">
+                    <img src="https://xn----7sbabavhyoxo2dwc5g.regsolutions.site/img/Bb_JjGoq0v3EsaqHwi_ugRGTAnYtyLdtvl4_CmRkGTk/q:87/el:1/g:ce/w:444/h:444/resize:fill/aHR0cHM6Ly9zMy5yZWcuc29sdXRpb25zLzcxY2VkMzczLTRhODQtNDM0Mi1iOWNlLTFjMDlhZTY4YTAwYi9pbWFnZXMvZWM1N2ZiODktMzgzMC00ODQ1LTk5Y2EtMGJjN2IzMzg2YWEyLdGE0L7QvdCx0LDRgNCw0L3QvtCyLmpwZw.webp" alt="Сумин" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    <div class="coach-overlay">
+                        <h4 class="text-2xl font-black uppercase">Сумин</h4>
+                        <p class="text-[10px] text-purple-100 uppercase tracking-[0.2em] mt-2">Гармония движения</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery / History -->
+        <section class="py-32 px-6">
+            <div class="max-w-[1400px] mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="md:col-span-2 aspect-video overflow-hidden rounded-[2.5rem]">
+                        <img src="https://xn----7sbabavhyoxo2dwc5g.regsolutions.site/img/Ci__RK3Jn1wTanT7BujfMvB_nH4OxK1LtyEJGH44m6w/q:87/el:1/g:ce/w:680/h:0/resize:fit/aHR0cHM6Ly9zMy5yZWcuc29sdXRpb25zLzcxY2VkMzczLTRhODQtNDM0Mi1iOWNlLTFjMDlhZTY4YTAwYi9pbWFnZXMvZWI5Njk4ZDktNjhkYy00MGIwLTgwNmItNjY0ZDVhNGM4YmYxLdGE0L7RgtC-LTEuanBn.webp" alt="History 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="aspect-square overflow-hidden rounded-[2.5rem]">
+                        <img src="https://xn----7sbabavhyoxo2dwc5g.regsolutions.site/img/StbANjDOG5EWhHqXaiKYhLhH3GAx3v8znOJMWLDBEYo/q:87/el:1/g:ce/w:680/h:0/resize:fit/aHR0cHM6Ly9zMy5yZWcuc29sdXRpb25zLzcxY2VkMzczLTRhODQtNDM0Mi1iOWNlLTFjMDlhZTY4YTAwYi9pbWFnZXMvNWM0MzExOWUtNWRhZi00YzE1LTg2MDYtMTE5ZjM3NDc5YTIyLdGE0L7RgtC-LTIzLmpwZw.webp" alt="History 2" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programs -->
+        <section id="programs" class="py-32 px-6">
+            <div class="max-w-[1400px] mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="md:col-span-1">
+                        <h3 class="text-4xl font-bold uppercase tracking-tighter leading-none mb-8">Направления</h3>
+                        <p class="text-sm text-gray-500">От первого пробного занятия до профессиональной карьеры в танцах.</p>
+                    </div>
+                    <div class="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="bento-item rounded-[2.5rem]">
+                            <h4 class="text-xl font-bold uppercase mb-4 text-accent">Детский спорт</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed">Бережное развитие через музыку и искусство для самых маленьких. Начинаем с 4 лет.</p>
+                        </div>
+                        <div class="bento-item rounded-[2.5rem]">
+                            <h4 class="text-xl font-bold uppercase mb-4 text-accent">Спортивные танцы</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed">Подготовка спортсменов высокого уровня, участие во Всероссийских турнирах.</p>
+                        </div>
+                        <div class="bento-item rounded-[2.5rem]">
+                            <h4 class="text-xl font-bold uppercase mb-4 text-accent">Абонементы</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed">Гибкие условия для регулярных занятий и индивидуальных тренировок.</p>
+                        </div>
+                        <div class="bento-item rounded-[2.5rem]">
+                            <h4 class="text-xl font-bold uppercase mb-4 text-accent">Спецкурсы</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed">Постановка свадебного танца, шоу-программы и корпоративные выступления.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contacts" class="py-32 px-6 bg-black text-white overflow-hidden relative">
+            <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-20">
+                <div class="lg:col-span-6 space-y-12">
+                    <div class="flex items-center space-x-6">
+                        <img src="https://xn----7sbabavhyoxo2dwc5g.regsolutions.site/img/k-QSqSHQRMckH-FZkZEmYjzbBSTRiPdr-zo41rTouXg/q:87/el:1/g:ce/w:0/h:70/resize:fit/aHR0cHM6Ly9zMy5yZWcuc29sdXRpb25zLzcxY2VkMzczLTRhODQtNDM0Mi1iOWNlLTFjMDlhZTY4YTAwYi9pbWFnZXMvZWZjNDI2NDMtNjE1Ni00MzI1LTkzZGItMTBlNjdkYjRjZTkwLWZpbGUtMDAyLXBob3Rvcm9vbS5wbmc.webp" class="h-16 invert">
+                        <h4 class="text-4xl font-bold uppercase tracking-tighter">Академия Танца</h4>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-12">
+                        <div class="space-y-4">
+                            <span class="text-[10px] uppercase font-black tracking-[0.4em] text-gray-500">Contact</span>
+                            <a href="tel:+79258003333" class="text-3xl font-bold block hover:text-accent transition-colors">+7 (925) 800-33-33</a>
+                            <p class="text-gray-400">stkacademy@mail.ru</p>
+                        </div>
+                        <div class="space-y-4">
+                            <span class="text-[10px] uppercase font-black tracking-[0.4em] text-gray-500">Social</span>
+                            <div class="flex space-x-6 text-sm font-bold uppercase tracking-widest">
+                                <a href="https://vk.com/academy_danc" class="hover:text-accent">VK</a>
+                                <a href="https://t.me/ACADEMUK" class="hover:text-accent">TG</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-6 bg-zinc-900 p-12 rounded-[3rem] border border-zinc-800">
+                    <h5 class="text-3xl font-bold uppercase tracking-tighter mb-8">Есть вопросы?</h5>
+                    <form class="space-y-6">
+                        <input type="text" placeholder="Ваше имя" class="w-full bg-transparent border-b border-zinc-700 py-4 focus:border-accent outline-none transition-colors">
+                        <input type="tel" placeholder="Телефон" class="w-full bg-transparent border-b border-zinc-700 py-4 focus:border-accent outline-none transition-colors">
+                        <button class="w-full bg-accent text-white py-5 text-xs font-bold uppercase tracking-[0.3em] hover:bg-accent-hover transition-all mt-8">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+            <div class="max-w-[1400px] mx-auto mt-32 pt-12 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] uppercase tracking-widest font-bold text-gray-600">
+                <p>© 2024 СТК «Академия Танца» | ИНН 502105070789</p>
+                <div class="flex space-x-12">
+                    <a href="#" class="hover:text-white">Политика конфиденциальности</a>
+                    <a href="#" class="hover:text-white">Оферта</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+</body>
+</html>
